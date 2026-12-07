@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Header Files" />
+    <Filter Include="Resources" />
+    <Filter Include="Source Files" />
+    <Filter Include="Third Party" />
+    <Filter Include="Third Party\imgui" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\ark.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\dc_params.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="src\main.cpp"><Filter>Source Files</Filter></ClCompile>
+    <ClCompile Include="third_party\imgui\imgui.cpp"><Filter>Third Party\imgui</Filter></ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_draw.cpp"><Filter>Third Party\imgui</Filter></ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_tables.cpp"><Filter>Third Party\imgui</Filter></ClCompile>
+    <ClCompile Include="third_party\imgui\imgui_widgets.cpp"><Filter>Third Party\imgui</Filter></ClCompile>
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_dx11.cpp"><Filter>Third Party\imgui</Filter></ClCompile>
+    <ClCompile Include="third_party\imgui\backends\imgui_impl_win32.cpp"><Filter>Third Party\imgui</Filter></ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\ark.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\dc_params.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="include\gfx_inject.h"><Filter>Header Files</Filter></ClInclude>
+    <ClInclude Include="resources\resource.h"><Filter>Resources</Filter></ClInclude>
+    <ClInclude Include="include\wpath.h"><Filter>Header Files</Filter></ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="resources\speedo_setup.rc"><Filter>Resources</Filter></ResourceCompile>
+  </ItemGroup>
+</Project>
