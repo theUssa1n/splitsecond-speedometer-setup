@@ -1,5 +1,4 @@
-# Split/Second Speedometer — Setup (`speedo_setup.exe`)
-
+# Split/Second Speedometer — Setup
 An installer tool (standalone Windows app with an ImGui UI) that prepares the **Split/Second** HUD files for the speedometer. It runs **outside the game** and only modifies HUD data; the speedometer itself is fed to the HUD during gameplay by the `speedo.asi` mod, which lives in its own repository, [splitsecond-speedometer-mod](https://github.com/theUssa1n/splitsecond-speedometer-mod).
 
 ## Table of Contents
