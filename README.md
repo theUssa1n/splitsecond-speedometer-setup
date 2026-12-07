@@ -1,6 +1,6 @@
-# Split/Second Speedometer — Setup
+# Split/Second Speedometer — Setup (`speedo_setup.exe`)
 
-An installer tool (standalone Windows app with an ImGui UI) that prepares the **Split/Second** HUD files for the speedometer. It runs **outside the game** and only modifies HUD data; the speedometer itself is fed to the HUD during gameplay by the `speedo.asi` mod (the `splitsecond-speedometer-mod` project).
+An installer tool (standalone Windows app with an ImGui UI) that prepares the **Split/Second** HUD files for the speedometer. It runs **outside the game** and only modifies HUD data; the speedometer itself is fed to the HUD during gameplay by the `speedo.asi` mod, which lives in its own repository, [splitsecond-speedometer-mod](https://github.com/theUssa1n/splitsecond-speedometer-mod).
 
 ## Table of Contents
 
@@ -60,7 +60,7 @@ The tool detects the build type from the folder structure (no user selection nee
 1. Copy `speedo_setup.exe` **next to `SplitSecond.exe`** (game folder) and run it.
 2. The build type and paths are shown. If the archive isn't found, point to `data\Resident.ark` with the **Browse** button.
 3. Review the options (install GFX, full backup) and press **Ready to Patch**.
-4. Then install the `speedo.asi` mod (with an ASI Loader) — see the mod project's README.
+4. Then install the `speedo.asi` mod (with an ASI Loader) — see [the mod's README](https://github.com/theUssa1n/splitsecond-speedometer-mod).
 
 Restore (Steam build): from a command line
 ```bat
