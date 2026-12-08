@@ -16,7 +16,6 @@
 #include <cstring>
 
 #include "gfx_inject.h"
-#include "resource.h"
 #include "speed_rules.h"
 #include "wpath.h"
 
@@ -291,21 +290,6 @@ bool FindHudDir(const std::string& start, std::string& found) {
     return false;
 }
 
-// The embedded movie, from the resource compiler.
-bool EmbeddedGfx(std::vector<std::uint8_t>& out) {
-    const HRSRC res = FindResourceA(nullptr, MAKEINTRESOURCEA(IDR_DIALSINFO_GFX),
-                                    LPCSTR(RT_RCDATA));
-    if (!res) return false;
-    const HGLOBAL handle = LoadResource(nullptr, res);
-    if (!handle) return false;
-    const void* data = LockResource(handle);
-    const std::size_t size = static_cast<std::size_t>(SizeofResource(nullptr, res));
-    if (!data || size == 0) return false;
-    out.assign(static_cast<const std::uint8_t*>(data),
-               static_cast<const std::uint8_t*>(data) + size);
-    return true;
-}
-
 }  // namespace
 
 // ---------------------------------------------------------
@@ -316,12 +300,6 @@ bool probe(const std::string& root, std::string& hudDir) {
 }
 
 bool installGfx(const std::string& root, std::string& error) {
-    std::vector<std::uint8_t> embedded;
-    if (!EmbeddedGfx(embedded)) {
-        error = "embedded DialsInfo.gfx is missing";
-        return false;
-    }
-
     // The ui folder is derived from the folder the parameters were found in
     // (<base>\Deferred\GameModeHUDs -> <base>\Deferred\UI\HUD), so both always
     // belong to the same install.
@@ -341,8 +319,6 @@ bool installGfx(const std::string& root, std::string& error) {
 
     std::vector<std::uint8_t> onDisk;
     wpath::ReadAll(path, onDisk);  // empty when missing / unreadable
-
-    if (!onDisk.empty() && onDisk == embedded) return true;  // exactly our movie
 
     // Which injection source do we have?
     std::vector<std::uint8_t> source;

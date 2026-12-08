@@ -825,10 +825,11 @@ void analyze(Archive& archive, std::vector<Item>& items) {
             continue;
         }
 
-        // Already correct when the bytes match ours exactly or when the movie
-        // already carries everything this mod version calls into.
+        // Already correct when the movie already carries everything this mod
+        // version calls into. (The embedded resource is the pristine original,
+        // so matching its bytes means "unpatched", not "already correct".)
         const gfxinject::Sig sig = gfxinject::Classify(current);
-        if (current == gfx || sig == gfxinject::Sig::Current) {
+        if (sig == gfxinject::Sig::Current) {
             item.report.state = State::AlreadyPatched;
             item.report.detail = "already correct";
         } else if (sig == gfxinject::Sig::Outdated) {
